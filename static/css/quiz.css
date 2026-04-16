@@ -1,0 +1,74 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f6d365, #fda085, #fbc2eb);
+  color: #333;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  padding: 40px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1, h2, h3 {
+  margin-bottom: 20px;
+}
+
+.form-box {
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  background: #fff;
+  color: #333;
+}
+
+button {
+  background: #8ec5fc;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #6e9ce2;
+  transform: scale(1.05);
+}
+
+.quiz-box {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 15px;
+  margin-top: 30px;
+  color: #333;
+}
+
+.btn-group button {
+  margin: 10px;
+  width: 200px;
+}
+
+a {
+  color: #6a82fb;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

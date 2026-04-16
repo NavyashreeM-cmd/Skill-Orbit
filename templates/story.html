@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Generator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f4f4f4;
+            color: #222;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #000;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            text-align: left;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+        button {
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #444;
+        }
+        .section {
+            text-align: left;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-left: 4px solid #000;
+            border-radius: 5px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Story Generator</h1>
+        
+        <form method="post">
+            <label for="title">Enter Title:</label>
+            <input type="text" id="title" name="title" placeholder="Type a concept " required>
+            <button type="submit">Generate Story</button>
+        </form>
+
+        {% if title %}
+        <h2 class="highlight">Title: {{ title }}</h2>
+
+        <div class="section">
+            <h3>Definition</h3>
+            <p>{{ definition }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Story</h3>
+            <p>{{ story }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Moral of the Story</h3>
+            <p class="highlight">• {{ morals }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

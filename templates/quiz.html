@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Time</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 30px;
+      background-color: #ffffff;
+      color: #333;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 40px;
+    }
+
+    .question-container {
+      background: #f9f9f9;
+      border: 2px solid #ddd;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease-in-out;
+      animation: fadeIn 0.8s;
+    }
+
+    .question-container:hover {
+      border-color: #aaa;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .option {
+      display: block;
+      margin: 15px 0;
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      background-color: #fff;
+    }
+
+    .option:hover {
+      background-color: #f0f8ff;
+      border-color: #999;
+    }
+
+    .correct {
+      background-color: #d4fcd4 !important;
+      border-color: #27ae60 !important;
+    }
+
+    .incorrect {
+      background-color: #fcd4d4 !important;
+      border-color: #e74c3c !important;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    #next-btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    #next-btn:hover {
+      background-color: #3b7ccc;
+      transform: scale(1.03);
+    }
+
+    #quiz-area {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Welcome, {{ username }} – Room: {{ room }}</h2>
+
+  <div id="quiz-area"></div>
+  <div style="text-align: center;">
+    <button id="next-btn">Next Question</button>
+  </div>
+
+  <script>
+    const questions = {{ questions | tojson }};
+    let currentIndex = 0;
+    let score = 0;
+
+    const quizArea = document.getElementById('quiz-area');
+    const nextBtn = document.getElementById('next-btn');
+
+    function renderQuestion(index) {
+      quizArea.innerHTML = "";
+      nextBtn.style.display = "none";
+
+      const q = questions[index];
+      const questionEl = document.createElement('div');
+      questionEl.classList.add("question-container");
+
+      const qText = document.createElement('h3');
+      qText.innerText = `Q${index + 1}: ${q.question}`;
+      questionEl.appendChild(qText);
+
+      q.options.forEach(opt => {
+        const optEl = document.createElement('div');
+        optEl.classList.add("option");
+        optEl.innerText = opt;
+
+        optEl.addEventListener("click", () => {
+          const correct = q.answer.trim().toLowerCase();
+          const selected = opt.trim().toLowerCase();
+
+          if (selected === correct) {
+            optEl.classList.add("correct");
+            score += 2;
+          } else {
+            optEl.classList.add("incorrect");
+            document.querySelectorAll(".option").forEach(o => {
+              if (o.innerText.trim().toLowerCase() === correct) {
+                o.classList.add("correct");
+              }
+            });
+          }
+
+          document.querySelectorAll(".option").forEach(o => o.classList.add("disabled"));
+          nextBtn.style.display = "inline-block";
+        });
+
+        questionEl.appendChild(optEl);
+      });
+
+      quizArea.appendChild(questionEl);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        renderQuestion(currentIndex);
+      } else {
+        fetch("/submit_score", {
+          method: "POST",
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ score: score })
+        }).then(() => {
+          window.location.href = "/result";
+        });
+      }
+    });
+
+    // Load first question
+    renderQuestion(currentIndex);
+  </script>
+</body>
+</html>

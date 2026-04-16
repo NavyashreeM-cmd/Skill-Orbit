@@ -1,0 +1,17 @@
+
+  #aiVideo {
+    width: 300px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .speaking {
+    animation: glow 1s infinite;
+    transform: scale(1.05);
+  }
+  
+  @keyframes glow {
+    0%   { filter: drop-shadow(0 0 5px #00f); }
+    50%  { filter: drop-shadow(0 0 20px #00f); }
+    100% { filter: drop-shadow(0 0 5px #00f); }
+  }

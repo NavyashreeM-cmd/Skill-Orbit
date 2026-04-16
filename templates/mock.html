@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Video Interview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      padding: 20px;
+      background: linear-gradient(to right, #e0f7fa, #e1bee7);
+      color: #333;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    h2 {
+      animation: slideDown 0.6s ease-out;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    #chatBox {
+      border: 1px solid #ccc;
+      background-color: #fff;
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #aiVideo {
+      width: 300px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    button, input, select {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .timer { font-weight: bold; color: #d32f2f; }
+    #progressBar {
+      width: 100%;
+      background-color: #ccc;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    #progress {
+      height: 20px;
+      width: 0;
+      background-color: #26a69a;
+      border-radius: 10px;
+    }
+    #scoreChart { max-width: 500px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>🎤 AI Mock Interview</h2>
+<input type="text" id="roleInput" placeholder="Enter role (e.g., Backend Developer)" />
+<select id="difficultySelect">
+  <option value="beginner">Beginner</option>
+  <option value="intermediate">Intermediate</option>
+  <option value="advanced">Advanced</option>
+</select>
+<br/>
+<button onclick="startInterview()">Start Interview</button>
+<div class="timer" id="timerBox">Time left: 30s</div>
+<div id="progressBar"><div id="progress"></div></div>
+<div id="chatBox"></div>
+<button onclick="downloadChat()">Download Chat as PDF</button>
+<canvas id="scoreChart"></canvas>
+<video id="aiVideo" autoplay loop muted>
+  <source src="ai-animation.mp4" type="video/mp4">
+</video>
+
+<script>
+let questions = [], currentQuestion = 0, recognition, attempt = 0, timer, scoreReport = [];
+
+function updateProgressBar() {
+  const progress = document.getElementById('progress');
+  const percent = ((currentQuestion) / questions.length) * 100;
+  progress.style.width = percent + '%';
+}
+
+async function startInterview() {
+  const role = document.getElementById('roleInput').value;
+  const difficulty = document.getElementById('difficultySelect').value;
+  if (!role) return alert("Please enter a role.");
+
+  const response = await fetch('/generate-questions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ role, difficulty })
+  });
+
+  const data = await response.json();
+  questions = data.questions;
+  currentQuestion = 0;
+  scoreReport = [];
+  askNextQuestion();
+}
+
+function askNextQuestion() {
+  clearInterval(timer);
+  if (currentQuestion >= questions.length) return showSummary();
+  attempt = 0;
+  const question = questions[currentQuestion];
+  speakText(question);
+  updateProgressBar();
+}
+
+function speakText(text) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.onstart = () => {
+    stopListening();
+    document.getElementById('chatBox').innerHTML += `<p><strong>AI:</strong> ${text}</p>`;
+  };
+  utterance.onend = () => {
+    startListening();
+    startTimer();
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function startListening() {
+  if (!('webkitSpeechRecognition' in window)) return alert("Speech Recognition not supported.");
+  recognition = new webkitSpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onresult = function (event) {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('chatBox').innerHTML += `<p><strong>You:</strong> ${transcript}</p>`;
+    stopTimer();
+    validateAnswer(transcript);
+  };
+  recognition.start();
+}
+
+function stopListening() { if (recognition) recognition.stop(); }
+
+function validateAnswer(answer) {
+  fetch('/validate-answer', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: questions[currentQuestion], answer })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('chatBox').innerHTML += `<p><strong>Feedback:</strong><br>${data.feedback}</p>`;
+    const scoreMatch = data.feedback.match(/score\s*[:\-]?\s*(\d+)/i);
+    const score = scoreMatch ? parseInt(scoreMatch[1]) : 0;
+    if (score >= 6 || attempt >= 1) {
+      scoreReport.push({ question: questions[currentQuestion], score });
+      currentQuestion++;
+      setTimeout(() => {
+        askNextQuestion();  // Directly ask the next question
+      }, 2000);  // 2-second delay before moving to the next question
+    } else {
+      attempt++;
+      speakText("Let's try that again. Please answer once more.");
+    }
+  });
+}
+
+function startTimer() {
+  let timeLeft = 30;
+  document.getElementById('timerBox').innerText = `Time left: ${timeLeft}s`;
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timerBox').innerText = `Time left: ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      validateAnswer("");  // Timeout handling (validate empty answer)
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timer);
+}
+
+function showSummary() {
+  document.getElementById('chatBox').innerHTML += "<p><strong>Interview Finished</strong></p>";
+  const scoreData = scoreReport.map(item => item.score);
+  const ctx = document.getElementById('scoreChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: questions,
+      datasets: [{
+        label: 'Scores',
+        data: scoreData,
+        backgroundColor: '#4caf50',
+        borderColor: '#388e3c',
+        borderWidth: 1
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+}
+
+function downloadChat() {
+  const element = document.createElement('div');
+  element.innerHTML = document.getElementById('chatBox').innerHTML;
+  html2pdf().from(element).save('chat.pdf');
+}
+
+</script>
+
+</body>
+</html>

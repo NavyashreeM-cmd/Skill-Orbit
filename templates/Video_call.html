@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Meet - Google Meet Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Video_call.css') }}">
+</head>
+<body>
+    <!-- Join Form -->
+    <div class="join-form" id="joinForm">
+        <div class="join-container">
+            <div class="join-header">Join or start a meeting</div>
+            <div class="join-input">
+                <label for="userName">Your name</label>
+                <input type="text" id="userName" placeholder="Enter your name">
+            </div>
+            <div class="join-input">
+                <label for="roomId">Room ID (leave empty to create new)</label>
+                <input type="text" id="roomId" placeholder="Enter room ID or leave empty">
+            </div>
+            <div class="join-buttons">
+                <button class="cancel-btn">Cancel</button>
+                <button class="join-btn" id="joinBtn">Join</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container">
+        <header>
+            <div class="logo">Video <span>Meet</span></div>
+            <div class="meeting-info">
+                <div class="meeting-time" id="meetingTime">00:00:00</div>
+                <div class="meeting-id" id="meetingId">xxx-xxxx-xxx</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="video-container" id="videoContainer">
+                <div class="video-box">
+                    <video class="local-video" id="localVideo" autoplay muted></video>
+                    <div class="user-name">You</div>
+                </div>
+            </div>
+            
+            <div class="chat-panel">
+                <div class="chat-header">Meeting chat</div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Send a message to everyone">
+                    <button id="sendBtn">➤</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="micBtn">
+                <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+            </button>
+            <button class="control-btn" id="videoBtn">
+                <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="10" rx="2" ry="2"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button>
+            <button class="control-btn end-call" id="endCallBtn">
+                End Call
+            </button>
+            <button class="control-btn" id="screenShareBtn">
+                <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"></path>
+                    <path d="M8 21v-4h8v4"></path>
+                </svg>
+            </button>
+            <button class="control-btn" id="chatToggleBtn">
+                <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

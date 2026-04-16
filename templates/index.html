@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Learning & Gaining</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF5EE;
+            padding-top: 70px;
+        }
+
+        .dropdown-menu {
+            background-color: #8e44ad;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: white;
+            color: #ffe0b2 !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #f3e5f5;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.splash-circle {
+    width: 350px;
+    height: 350px;
+    background-color: #FAF0E6;
+    border-radius: 50%;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    border: 3px solid #B22222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.splash-circle img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.splash-circle h2 {
+    color: #800000;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#startBtn {
+    background-color: #FFFFF0;
+    color: #4B0082;
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    border-radius: 20px;
+    transition: 0.3s ease;
+}
+
+#startBtn:hover {
+    background-color: #d1c4e9;
+    color: #6a1b9a;
+    border: 2px solid #6a1b9a;
+}
+
+
+        h2, marquee {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.3s; }
+        .card:nth-child(2) { animation-delay: 0.6s; }
+        .card:nth-child(3) { animation-delay: 0.9s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        marquee {
+            font-weight: 600;
+            font-size: 18px;
+            color: #6a0572;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 50px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            border: none;
+            background-color: #ffffff;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            background-color: #808080;
+            color: #F8F8FF;
+            font-weight: bold;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .card-title {
+            color: #3d3d3d;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: #333;
+            font-size: 15px;
+        }
+
+        .card-footer a {
+            text-decoration: none;
+            color: #FFFFF0;
+            font-weight: bold;
+            background-color: #4B0082;
+            padding: 7px;
+            border-radius: 10px;
+        }
+
+        .card-footer a:hover {
+            background-color: #FFFFF0;
+            color: #4B0082;
+            border: 2px solid black;
+        }
+
+        img {
+            height: 200px;
+            width: 200px;
+            border-radius: 15px;
+            border: 3px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 25px;
+            color: #5e35b1;
+        }
+
+        .navbar {
+            background-color: #F0E68C;
+        }
+
+        .navbar-brand, .nav-link, .dropdown-item {
+            color: #000000!important;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover, .dropdown-item:hover {
+            color: red !important;
+            font-size: 13pt;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .btn-outline-light {
+            border-color: black;
+            color: black;
+        }
+
+        .btn-outline-light:hover {
+            background-color: red;
+            border-color: #fff;
+        }
+
+        #startBtn {
+            background-color: #191970;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            color: #F5FFFA;
+        }
+
+        #startBtn:hover {
+            background-color: #FFD700;
+            color: red;
+        }
+
+        .login {
+    background: linear-gradient(135deg, #000000, #434343);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 10pt;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+.login:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 2px solid black;
+}
+
+
+.signup {
+    background: linear-gradient(135deg, #ffffff, #e6e6e6);
+    color: #000;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 10pt;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    letter-spacing: 1px;
+}
+
+.signup:hover {
+    background: linear-gradient(135deg, #000000, #434343);
+    color: #fff;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 2px solid white;
+}
+
+
+.dropdown-menu{
+    background-color: #F0E68C;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+    <div class="splash-circle">
+        <img src="static/image copy 6.png" alt="Logo">
+        <h2>Welcome to SkillOrbit</h2>
+        <button id="startBtn">Let's Start</button>
+    </div>
+</div>
+
+
+<script>
+    document.getElementById("startBtn").addEventListener("click", function () {
+        document.getElementById("splash").style.display = "none";
+    });
+
+    setTimeout(() => {
+        document.getElementById("splash").style.display = "none";
+    }, 10000);
+</script>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+        <img src="static/image copy 6.png" alt="Logo" style="height: 70px; width: 70px; object-fit: cover; border-radius: 50%; margin-right: 8px;">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarScroll">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" style="margin-left:70px;">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Study Assistant</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/Flash">Flashcard Generator</a></li>
+                        <li><a class="dropdown-item" href="/Story-generator">Story Generator</a></li>
+                        <li><a class="dropdown-item" href="/Quiz-Gen">Multiplayer Quiz</a></li>
+                        <li><a class="dropdown-item" href="/videocall">Online Class</a></li>
+                        <li><a class="dropdown-item" href="#">English Evaluator</a></li>
+                        <li><a class="dropdown-item" href="/mockinter">Mock Interview</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="login" onclick="location.href='login.html'">Login</button>
+                <button class="signup" onclick="location.href='register.html'">Sign Up</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<h2 style="font-size: 35pt;">SKILLORBIT</h2>
+
+<!-- Image Carousel -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000" data-bs-pause="false" style="margin-top: 40px;">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="static/banner1.jpg" class="d-block w-100" alt="Slide 1" style="height: 500px;">
+        </div>
+        <div class="carousel-item">
+            <img src="static/banner2.jpg" class="d-block w-100" alt="Slide 2" style="height: 500px;">
+        </div>
+        <div class="carousel-item">
+            <img src="static/banner3.jpg" class="d-block w-100" alt="Slide 3" style="height: 500px;">
+        </div>
+    </div>
+</div>
+
+<h2>Explore Smart Learning Tools</h2>
+<marquee behavior="alternate">"Unlock the joy of learning with powerful tools!"</marquee>
+
+<!-- Cards Section -->
+<div class="cards">
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Study Cards</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">Flashcard Generator</h5>
+            <img src="static/image copy.png" alt="Flashcard">
+            <p class="card-text mt-2">Create quick, smart Q&A flashcards in seconds.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="/Flash">Click here</a></div>
+    </div>
+
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Story Maker</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">Story Generator</h5>
+            <img src="static/image.png" alt="Story Generator">
+            <p class="card-text mt-2">Turn any topic into a fun, creative story.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="/Story-generator">Click here</a></div>
+    </div>
+
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Group Quiz</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">Multiplayer Quiz</h5>
+            <img src="static/image copy 2.png" alt="Quiz Game">
+            <p class="card-text mt-2">Compete in real-time quizzes with friends & peers.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="/Quiz-Gen">Click here</a></div>
+    </div>
+</div>
+
+<div class="cards">
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Virtual Classroom</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">Online Class</h5>
+            <img src="static/image copy 3.png" alt="Online Class">
+            <p class="card-text mt-2">Learn with real-time video and interactive sessions.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="/videocall">Click here</a></div>
+    </div>
+
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Language Helper</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">English Evaluator</h5>
+            <img src="static/image copy 4.png" alt="English Evaluator">
+            <p class="card-text mt-2">Improve your spoken English with instant feedback.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="#">Click here</a></div>
+    </div>
+
+    <div class="card" style="max-width: 18rem;">
+        <div class="card-header text-center">Interview Prep</div>
+        <div class="card-body text-center">
+            <h5 class="card-title">Mock Interview</h5>
+            <img src="static/image copy 5.png" alt="Mock Interview">
+            <p class="card-text mt-2">Practice interviews to boost your confidence.</p>
+        </div>
+        <div class="card-footer text-center bg-transparent"><a href="/mockinter">Click here</a></div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-white mt-5" style="background-color: black; padding: 30px 0;">
+    <div class="container">
+        <p class="mb-2">© 2025 SkillOrbit. All rights reserved.</p>
+        <a href="#" class="text-white me-3">Privacy Policy</a>
+        <a href="#" class="text-white me-3">Terms of Service</a>
+        <a href="#" class="text-white">Contact</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

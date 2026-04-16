@@ -1,0 +1,31 @@
+<!-- templates/lobby.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lobby | Quiz Game</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Room: {{ room }}</h2>
+<h3>Welcome {{ username }}</h3>
+<form method="POST" action="/start_quiz">
+  <input name="topic" placeholder="Enter topic for quiz" required>
+  <button type="submit">Start Quiz</button>
+</form>
+  </div>
+
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const room = "{{ room }}";
+  const username = "{{ username }}";
+
+  socket.emit("join_room", { room: room, user: username });
+  socket.on("start_quiz", () => {
+    window.location.href = "/quiz";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+                                Fake News Hunter
+Author 1 : K.Parvinkumar
+Author 2 : D S.Bharath
+Branch : B.Tech Information Technology
+Author 3 : Mrs.Annal Sheeba Rani
+		   Assistant Professor
+College : KGiSL Institute Of Technology
+
+Abstract:
+A Review of Detection Methods Based on NLP The advent of social media and online platforms has made it easy to spread false news at a rapid pace, causing harm to society, citizens, and democratic governments. Identification and prevention of false news continue to be a difficult task as current tools struggle with reliability and precision. This paper discusses Fake News Hunter, an account of how deep learning and Natural Language Processing (NLP) are used to detect fake news. It elucidates the chief concepts, action taken, and the main strategies employed, paying special attention to state-of-the-art deep learning techniques. With the assistance of the PRISMA guidelines, this review takes into account studies over the last decade, gathered from sources like the ACM Digital Library and Google Scholar. It looks at recent studies, identifies shortcomings in current approaches, and suggests future improvement in the detection of fake news. Fake news detection is a recent field of computer science, and there are limited review papers. Through a systematic review process as per PRISMA, Fake News Hunter integrates the most relevant findings and gaps in knowledge in this field and offers a clear guide for subsequent studies.
+Keywords: Fake News Detection, NLP, Deep Learning, Social Media Misinformation, PRISMA Guidelines, Text Classification, Machine Learning, Fake News Hunter, Neural Networks, Sentiment Analysis, News Veracity, False Information, Digital Journalism, Trustworthiness Evaluation.
+
